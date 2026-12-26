@@ -202,7 +202,7 @@ class MediaCompressor(private val context: Context) {
         lateinit var iteratorFunction: (Int, Boolean) -> Unit
         iteratorFunction = fun(i, error) {
             // base case
-            if (i < inputFilesCount) {
+            if (i < inputFilesCount && !error) {
                 Timber.d("Processing %d of %d files", i+1, inputFilesCount)
 
                 if (inputFilesCount > 1) { // show "1 of N" label if N > 1

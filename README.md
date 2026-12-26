@@ -24,7 +24,20 @@ An android app to compress image, video and audio files through ffmpeg before sh
 
 ## Building
 
-- Create ffmpeg-kit binaries by running `./build_ffmpegkit.sh`
+FFShare Plus uses the application ID `com.caydey.ffshare.plus`. After compression, select **Save locally** to choose a folder or **Share** to open the Android share sheet.
+
+Use JDK 17, Android SDK platform 34 and build tools 36.0.0. Set ANDROID_HOME to your SDK directory. From the project root run
+
+```sh
+python3 prepare_ffmpeg.py
+./gradlew assembleDebug
+```
+
+On Windows use `py prepare_ffmpeg.py` and `gradlew.bat assembleDebug`. The universal ARM APK is in `app/build/outputs/apk/debug/app-universal-debug.apk`.
+
+The preparation script needs Git and Python 3. It pairs the [FFmpegKitNext v8.1.1 source](https://github.com/arthenica/ffmpeg-kit-next/tree/v8.1.1) with the ARM native libraries from the [official FFShare 2.0.0 release](https://github.com/caydey/ffshare/releases/tag/u2.0.0). It verifies the commit and APK checksum. Generated dependencies stay in the ignored app/libs directory. Skip preparation when using the bundled project ZIP with these files already present.
+
+Alternatively, build the original AAR with `mkdir -p app/libs && ./build_ffmpegkit.sh` in the upstream Nix environment. Gradle prefers the AAR when present. Release signing uses the existing FFSHARE_RELEASE_* Gradle properties. Debug signing uses your local key. Android requires the same signing key for in-place updates.
 
 ## Used Libraries
 

@@ -1,5 +1,5 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name">FFShare</string>
+    <string name="app_name">FFShare Plus</string>
     <string name="menu_item_settings">Settings</string>
     <string name="menu_item_logs">Logs</string>
     <string name="menu_item_delete_logs">Delete all Logs</string>
@@ -108,4 +108,10 @@
 
     <string name="settings_compression_preset">FFmpeg compression preset</string>
     <string name="settings_compression_preset_summary">Slower speed with a higher quality output or faster speed with a lower quality output</string>
+    <string name="files_ready">Compressed files ready (%1$d)</string>
+    <string name="save_locally">Save locally</string>
+    <string name="share_files">Share</string>
+    <string name="saving_files">Saving files…</string>
+    <string name="files_saved">Files saved</string>
+    <string name="save_failed">Could not save %1$d file(s). Choose an action for the remaining files.</string>
 </resources>

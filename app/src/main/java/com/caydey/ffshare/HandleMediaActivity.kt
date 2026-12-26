@@ -7,7 +7,12 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.os.SystemClock
+import android.provider.DocumentsContract
+import android.view.View
 import android.view.WindowManager
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
+import kotlin.concurrent.thread
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.caydey.ffshare.extensions.parcelable
@@ -24,13 +29,32 @@ class HandleMediaActivity : AppCompatActivity() {
     private val mediaCompressor: MediaCompressor by lazy { MediaCompressor(applicationContext) }
     private val utils: Utils by lazy { Utils(applicationContext) }
 
+    private var outputs = arrayListOf<Uri>()
+    private var choosingFolder = false
+
+    private val folderPicker = registerForActivityResult(ActivityResultContracts.OpenDocumentTree()) { folder ->
+        choosingFolder = false
+        if (folder == null) showActions() else saveFiles(folder)
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putParcelableArrayList("outputs", outputs)
+        outState.putBoolean("choosingFolder", choosingFolder)
+        super.onSaveInstanceState(outState)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_handle_media)
 
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
 
-        if (utils.isReadPermissionGranted) {
+        @Suppress("DEPRECATION")
+        outputs = savedInstanceState?.getParcelableArrayList<Uri>("outputs") ?: arrayListOf()
+        choosingFolder = savedInstanceState?.getBoolean("choosingFolder") == true
+        if (outputs.isNotEmpty()) {
+            if (!choosingFolder) showActions()
+        } else if (utils.isReadPermissionGranted) {
             onMediaReceive()
         } else {
             Timber.d("Requesting read permissions")
@@ -76,11 +100,80 @@ class HandleMediaActivity : AppCompatActivity() {
         } else {
             // callback
             mediaCompressor.compressFiles(this, receivedMedia) { compressedMedia ->
-                if (compressedMedia.isNotEmpty()) {
-                    shareMedia(compressedMedia)
+                runOnUiThread {
+                    if (isFinishing || isDestroyed) return@runOnUiThread
+                    outputs = compressedMedia
+                    if (outputs.isEmpty()) finish() else showActions()
                 }
-                finish()
             }
+        }
+    }
+
+    private fun showActions() {
+        findViewById<View>(R.id.btnCancel).visibility = View.GONE
+        AlertDialog.Builder(this)
+            .setTitle(getString(R.string.files_ready, outputs.size))
+            .setItems(arrayOf(getString(R.string.save_locally), getString(R.string.share_files))) { _, index ->
+                if (index == 0) {
+                    choosingFolder = true
+                    folderPicker.launch(null)
+                } else {
+                    shareMedia(outputs)
+                    finish()
+                }
+            }
+            .setOnCancelListener { finish() }
+            .show()
+    }
+
+    private fun saveFiles(folder: Uri) {
+        val progress = AlertDialog.Builder(this)
+            .setMessage(R.string.saving_files)
+            .setCancelable(false)
+            .show()
+        val files = outputs.toList()
+        thread(name = "Save compressed files") {
+            val failed = files.filterNot { source ->
+                try {
+                    saveFile(folder, source)
+                    true
+                } catch (error: Exception) {
+                    Timber.e(error, "Unable to save compressed file")
+                    false
+                }
+            }
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                progress.dismiss()
+                if (failed.isEmpty()) {
+                    Toast.makeText(this, R.string.files_saved, Toast.LENGTH_SHORT).show()
+                    finish()
+                } else {
+                    outputs = ArrayList(failed)
+                    Toast.makeText(this, getString(R.string.save_failed, failed.size), Toast.LENGTH_LONG).show()
+                    showActions()
+                }
+            }
+        }
+    }
+
+    private fun saveFile(folder: Uri, source: Uri) {
+        val parent = DocumentsContract.buildDocumentUriUsingTree(
+            folder, DocumentsContract.getTreeDocumentId(folder)
+        )
+        val destination = checkNotNull(DocumentsContract.createDocument(
+            contentResolver, parent, contentResolver.getType(source) ?: "application/octet-stream",
+            utils.getFilenameFromUri(source) ?: "compressed"
+        ))
+        try {
+            checkNotNull(contentResolver.openInputStream(source)).use { input ->
+                checkNotNull(contentResolver.openOutputStream(destination)).use { output ->
+                    input.copyTo(output)
+                }
+            }
+        } catch (error: Exception) {
+            runCatching { DocumentsContract.deleteDocument(contentResolver, destination) }
+            throw error
         }
     }
 
