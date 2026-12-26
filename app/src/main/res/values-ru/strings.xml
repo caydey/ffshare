@@ -1,5 +1,4 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name">FFShare</string>
     <string name="menu_item_settings">Настройки</string>
     <string name="menu_item_logs">Журнал</string>
     <string name="menu_item_delete_logs">Удалить весь журнал</string>
@@ -19,7 +18,6 @@
 
     <string name="log_output_copy">Копировать</string>
     <string name="log_copied_toast">Журнал скопирован в буфер обмена</string>
-    <string name="logs_disabled" translatable="false">Logs are disabled</string>
 
     <string name="title_activity_logs">Журнал</string>
 
@@ -46,7 +44,6 @@
 
     <string name="word_reduction">сжатие</string>
     <string name="media_reduction_message">%1$s (сжато на %2$.1f%%)</string>
-    <string name="format_percentage" translatable="false">%.1f%%</string>
 
     <string name="cancel_ffmpeg">Отмена</string>
 
