@@ -1,0 +1,111 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">FFShare</string>
+    <string name="menu_item_settings">Настройки</string>
+    <string name="menu_item_logs">Журнал</string>
+    <string name="menu_item_delete_logs">Удалить весь журнал</string>
+
+    <string name="error_no_uri_intent">Медиафайлы не найдены</string>
+    <string name="error_unknown_filetype">Неизвестный или неподдерживаемый тип файла</string>
+    <string name="error_invalid_file">Некорректный файл</string>
+
+    <string name="command_x_of_y">%1$d из %2$d</string>
+
+    <string name="ffmpeg_error">Ошибка при сжатии файла</string>
+    <string name="ffmpeg_canceled">Отменено</string>
+
+    <string name="close">Закрыть</string>
+    <string name="ffmpegCommandTitle">Команда FFmpeg</string>
+    <string name="ffmpegOutputTitle">Вывод FFmpeg</string>
+
+    <string name="log_output_copy">Копировать</string>
+    <string name="log_copied_toast">Журнал скопирован в буфер обмена</string>
+    <string name="logs_disabled" translatable="false">Logs are disabled</string>
+
+    <string name="title_activity_logs">Журнал</string>
+
+    <string name="version">Версия: %s</string>
+    <string name="flavor" tools:ignore="MissingTranslation">Сборка: %s</string>
+
+
+    <string name="app_description">Сжимайте изображения и видео через ffmpeg перед отправкой</string>
+    <string name="introduction_line_0">Приложение создано caydey <a href="https://github.com/caydey/ffshare">github</a></string>
+    <string name="introduction_line_1">Функциональность (и код) вдохновлены Scrambled-Exif от juanitobananas <a href="https://gitlab.com/juanitobananas/scrambled-exif">gitlab</a></string>
+    <string name="introduction_line_2">Используемая библиотека FFmpeg — ffmpeg-kit-next от arthenica <a href="https://github.com/arthenica/ffmpeg-kit-next">github</a></string>
+
+    <string name="select_file_button" tools:ignore="MissingTranslation">Выбрать файл</string>
+
+    <string name="ffmpeg_command">Выполняется команда ffmpeg:</string>
+    <string name="input_file">Исходный файл:</string>
+    <string name="input_file_size">Исходный размер:</string>
+    <string name="output_file">Итоговый файл:</string>
+    <string name="output_file_size">Итоговый размер:</string>
+
+    <string name="processed">Обработано</string>
+    <string name="remaining">Осталось</string>
+    <string name="x_of_x">из</string>
+
+    <string name="word_reduction">сжатие</string>
+    <string name="media_reduction_message">%1$s (сжато на %2$.1f%%)</string>
+    <string name="format_percentage" translatable="false">%.1f%%</string>
+
+    <string name="cancel_ffmpeg">Отмена</string>
+
+    <string name="logs_clear">Очистить</string>
+
+    <!-- Settings -->
+    <string name="settings_save_logs">Включить журнал</string>
+    <string name="settings_save_logs_summary">Сохранять все выполненные команды FFmpeg</string>
+
+    <string name="settings_compression_options_title">Параметры сжатия</string>
+    <string name="settings_conversions_options_title">Параметры конвертации</string>
+    <string name="settings_output_options_title">Параметры вывода</string>
+
+    <string name="settings_compressed_media_name">Имя сжатого файла</string>
+    <string name="settings_compressed_media_name_summary">Как переименовывать сжатый файл</string>
+
+    <string name="settings_compressed_media_custom_name">Своё имя файла</string>
+    <string name="settings_compressed_media_custom_name_summary">Применяется, только если в имени сжатого файла выбрано «Своё»</string>
+
+    <string name="settings_convert_videos_to_mp4">Конвертировать все форматы видео в mp4</string>
+    <string name="settings_convert_audios_to_mp3">Конвертировать все форматы аудио в mp3</string>
+    <string name="settings_convert_images_to_jpg" tools:ignore="MissingTranslation">Конвертировать все форматы изображений в jpg</string>
+
+    <string name="settings_convert_image_output" tools:ignore="MissingTranslation">Расширение выходного изображения</string>
+    <string name="settings_convert_video_output" tools:ignore="MissingTranslation">Расширение выходного видео</string>
+    <string name="settings_convert_audio_output" tools:ignore="MissingTranslation">Расширение выходного аудио</string>
+    <string name="settings_treat_gifs_as_videos">Обрабатывать GIF как видео</string>
+
+    <string name="settings_copy_exif_tags">Сохранять Exif-теги</string>
+    <string name="settings_copy_exif_tags_summary">Сохранять метаданные Exif в итоговых файлах</string>
+
+    <string name="settings_jpeg_qscale">Качество JPEG (qscale)</string>
+    <string name="settings_jpeg_qscale_summary">Меньшее значение даст больший размер файла и лучшее качество (по умолчанию 10)</string>
+
+    <string name="settings_video_crf">Параметр видео CRF</string>
+    <string name="settings_video_crf_summary">(Constant Rate Factor) Меньшее значение даст больший размер файла и лучшее качество (по умолчанию 23)</string>
+
+    <string name="settings_video_max_file_size">Макс. размер видеофайла</string>
+    <string name="settings_video_max_file_size_summary">Подстраивает битрейт видео, чтобы итоговый файл был меньше указанного размера</string>
+
+    <string name="settings_max_video_resolution" tools:ignore="MissingTranslation">Макс. разрешение видео</string>
+    <string name="settings_max_video_resolution_summary" tools:ignore="MissingTranslation">Уменьшать выходное разрешение видео</string>
+    <string name="settings_max_image_resolution" tools:ignore="MissingTranslation">Макс. разрешение изображения</string>
+    <string name="settings_max_image_resolution_summary" tools:ignore="MissingTranslation">Уменьшать выходное разрешение изображения</string>
+
+    <string name="settings_video_codec" tools:ignore="MissingTranslation">Видеокодек</string>
+    <string name="settings_audio_codec" tools:ignore="MissingTranslation">Аудиокодек</string>
+
+    <string name="settings_custom_params_title" tools:ignore="MissingTranslation">Пользовательские параметры</string>
+    <string name="settings_custom_params_summary" tools:ignore="MissingTranslation">Если заданы, будут использоваться только эти параметры</string>
+    <string name="settings_custom_video_params" tools:ignore="MissingTranslation">Свои параметры видео</string>
+    <string name="settings_custom_image_params" tools:ignore="MissingTranslation">Свои параметры изображений</string>
+    <string name="settings_custom_audio_params" tools:ignore="MissingTranslation">Свои параметры аудио</string>
+
+    <string name="settings_interface_options_title">Интерфейс</string>
+
+    <string name="settings_show_status_messages">Показывать всплывающие статусы</string>
+    <string name="settings_show_status_messages_summary">Показывать размер итогового файла во всплывающих уведомлениях</string>
+
+    <string name="settings_compression_preset">Пресет сжатия FFmpeg</string>
+    <string name="settings_compression_preset_summary">Ниже скорость — выше качество на выходе, или выше скорость — ниже качество</string>
+</resources>
