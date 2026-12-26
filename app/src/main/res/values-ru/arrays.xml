@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="settings_compressed_media_name">
+        <item>Оригинальное</item>
+        <item>UUID (случайное)</item>
+        <item>Своё</item>
+    </array>
+
+    <array name="settings_convert_image_output">
+        <item>оригинальное</item>
+        <item>.jpeg</item>
+        <item>.jpg</item>
+        <item>.png</item>
+        <item>.gif</item>
+        <item>.webp</item>
+    </array>
+
+    <array name="settings_convert_video_output">
+        <item>оригинальное</item>
+        <item>.mp4</item>
+        <item>.mkv</item>
+        <item>.webm</item>
+        <item>.avi</item>
+    </array>
+
+    <array name="settings_convert_audio_output">
+        <item>оригинальное</item>
+        <item>.mp3</item>
+        <item>.ogg</item>
+        <item>.acc</item>
+        <item>.wav</item>
+        <item>.opus</item>
+    </array>
+
+    <string-array name="settings_video_max_file_size">
+        <item>Без ограничений</item>
+        <item>512 КБ</item>
+        <item>1 МБ</item>
+        <item>2 МБ</item>
+        <item>4 МБ</item>
+        <item>8 МБ</item>
+        <item>10 МБ</item>
+        <item>12 МБ</item>
+        <item>16 МБ</item>
+        <item>32 МБ</item>
+        <item>50 МБ</item>
+        <item>100 МБ</item>
+    </string-array>
+
+    <string-array name="settings_video_codec">
+        <item>Копировать (без перекодирования)</item>
+        <item>Не указывать (на выбор ffmpeg)</item>
+        <item>H.264</item>
+        <item>H.265/HEVC</item>
+        <item>VP9</item>
+        <item>MPEG-4</item>
+    </string-array>
+
+    <string-array name="settings_audio_codec">
+        <item>Копировать (без перекодирования)</item>
+        <item>Не указывать (на выбор ffmpeg)</item>
+        <item>AAC</item>
+        <item>AC-3</item>
+        <item>Opus</item>
+    </string-array>
+
+    <string-array name="settings_max_resolution">
+        <item>360p</item>
+        <item>480p</item>
+        <item>720p</item>
+        <item>1080p</item>
+        <item>2160p</item>
+        <item>Без ограничений</item>
+    </string-array>
+</resources>
